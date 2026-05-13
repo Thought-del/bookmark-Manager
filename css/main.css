@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+@theme {
+    --color-primary-blue: hsl(231, 69%, 60%);
+    --color-primary-red: hsl(0, 94%, 66%);
+
+    --color-neutral-light: hsl(0, 0%, 97%); 
+    --color-neutral-dark: hsl(229, 31%, 21%);
+
+    --default-font-family: 'Rubik', ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", 
+        "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+    --breakpoint-2xl: 100rem;
+    --breakpoint-3xl: 120rem;
+}
+
+.tab-btn {
+  @apply relative py-3 text-lg font-normal text-gray-500 cursor-pointer
+         hover:text-primary-red
+         transition-colors duration-200
+         before:absolute before:h-px before:w-full before:content-[''] before:bg-gray-300 
+         before:bottom-0 before:left-0 before:pointer-events-none
+
+         after:absolute after:h-1 after:w-full after:content-[''] after:bg-primary-red 
+         after:bottom-0 after:left-0 after:pointer-events-none after:opacity-0 
+         after:transition-opacity after:duration-400;
+}
+
+.tab-btn[aria-current="page"] {
+  @apply text-neutral-dark after:opacity-100;
+}
+
+.nav-btn {
+  @apply relative py-3
+        before:absolute before:h-px before:w-full before:content-['']
+        before:bg-neutral-light/20 before:bottom-0 before:left-0 before:pointer-events-none
+}
+
+.hnav-btn {
+  @apply uppercase text-neutral-dark text-lg font-normal cursor-pointer 
+          hover:text-primary-red transition-colors duration-150
+}
+
+.faq-item {
+  @apply border-b border-gray-300;
+}
+
+.faq-question-btn {
+  @apply text-base font-normal text-neutral-dark cursor-pointer text-start
+         lg:text-xl 2xl:text-2xl
+         transition-colors duration-150 hover:text-primary-red;
+}
+
+.faq-arrow-btn {
+  @apply text-primary-blue cursor-pointer shrink-0
+}
+
+.faq-arrow-icon {
+  @apply w-4.5 h-auto transition-transform duration-300 lg:w-6;
+}
+
+.faq-arrow-btn[aria-expanded="true"] .faq-arrow-icon {
+  @apply rotate-180 text-primary-red;
+}
+
+.faq-answer {
+  @apply text-gray-500 font-normal py-4 mb-2 leading-loose lg:text-lg 2xl:text-xl;
+}
+
+.btn-primary {
+  @apply w-full rounded-md text-center text-white border-2 border-primary-blue bg-primary-blue py-3 mt-6 cursor-pointer
+         lg:mt-7 lg:text-lg 2xl:text-xl lg:py-4
+         hover:bg-white hover:text-primary-blue
+         transition-colors duration-150;
+}
+
+.mobile-menu-open {
+  @apply overflow-hidden;
+}
+
+.error-active {
+  @apply bg-primary-red border-4 border-primary-red rounded-md;
+}
+
+::selection {
+  background-color: #5267DF;
+  color: white;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+:focus-visible:not(.focus-red, .error-active) {
+  outline: 2px solid var(--color-primary-blue);
+  outline-offset: 2px;
+}
+
+.focus-red:focus-visible {
+  outline: 2px solid var(--color-primary-red);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  header, footer, .mobile-menu, button, [data-menu] {
+    display: none !important;
+  }
+  body {
+    background: white;
+    color: black;
+  }
+}
